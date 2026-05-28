@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Всё для девочек — Дьявол носит Prada</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #0a0a0a;
+            color: #e8ddd0;
+            line-height: 1.6;
+        }
+        :root {
+            --bg: #0a0a0a;
+            --bg-card: #141414;
+            --text: #e8ddd0;
+            --text-muted: #a89585;
+            --gold: #c9a87c;
+            --border: #2a2a2a;
+            --shadow: rgba(201, 168, 124, 0.15);
+            --highlight: linear-gradient(135deg, #c9a87c, #e6d3b5);
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .float { animation: float 4s ease-in-out infinite; }
+
+        /* --- ХЕДЕР --- */
+        header {
+            padding: 24px 0;
+            background: rgba(10, 10, 10, 0.92);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+        }
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            font-style: italic;
+            background: var(--highlight);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            cursor: pointer;
+        }
+        .logo span {
+            font-style: normal;
+            -webkit-text-fill-color: #8a7a6a;
+            font-weight: 300;
+        }
+        nav {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+        nav a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 0.85rem;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        nav a:hover, nav a.active {
+            color: var(--gold);
+        }
+        .btn {
+            background: var(--gold);
+            color: #0a0a0a;
+            padding: 10px 28px;
+            border-radius: 30px;
+            border: none;
+            font-weight: 600;
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 16px rgba(201, 168, 124, 0.25);
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(201, 168, 124, 0.4);
+        }
+
+        /* --- СТРАНИЦЫ --- */
+        .page { display: none; animation: fadeUp 0.7s ease forwards; }
+        .page.active { display: block; }
+
+        /* --- ГЕРОЙ --- */
+        .hero {
+            padding: 60px 0 40px;
+            text-align: center;
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 16px;
+            font-style: italic;
+        }
+        .hero h1 .highlight {
+            background: var(--highlight);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 32px;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+        .hero-img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 24px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+            margin-top: 20px;
+            border: 1px solid var(--border);
+            padding: 8px;
+            background: var(--bg-card);
+        }
+
+        /* --- СЕТКА КАРТОЧЕК --- */
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 600;
+            margin: 50px 0 30px;
+            text-align: center;
+            font-style: italic;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        .card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 24px 18px 22px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+            transition: 0.4s;
+            text-align: center;
+            border: 1px solid var(--border);
+            opacity: 0;
+            animation: fadeUp 0.8s ease forwards;
+        }
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+        .card:nth-child(4) { animation-delay: 0.4s; }
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--gold);
+            box-shadow: 0 20px 48px rgba(201, 168, 124, 0.15);
+        }
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin-bottom: 14px;
+        }
+        .card .emoji-big {
+            font-size: 3rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 300;
+        }
+        .card .price {
+            font-weight: 600;
+            color: var(--gold);
+            margin-top: 8px;
+            font-size: 1.1rem;
+        }
+
+        /* --- ЦИТАТА --- */
+        .prada-quote {
+            background: var(--bg-card);
+            border-left: 4px solid var(--gold);
+            padding: 40px 32px;
+            margin: 20px 0 50px;
+            border-radius: 0 20px 20px 0;
+            text-align: center;
+        }
+        .prada-quote blockquote {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-style: italic;
+            color: var(--gold-light);
+        }
+        .prada-quote cite {
+            display: block;
+            margin-top: 12px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+        }
+
+        /* --- ПОДВАЛ --- */
+        footer {
+            background: #050505;
+            border-top: 1px solid var(--border);
+            padding: 40px 0 24px;
+            margin-top: 20px;
+        }
+        footer .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        footer .socials {
+            font-size: 2rem;
+            letter-spacing: 20px;
+            margin: 16px 0;
+        }
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            opacity: 0.6;
+        }
+
+        @media (max-width: 720px) {
+            .hero h1 { font-size: 2.8rem; }
+            .header-inner { flex-direction: column; text-align: center; }
+            nav { justify-content: center; gap: 16px; }
+            .section-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-inner">
+        <div class="logo" onclick="showPage('home')">Всё для <span>девочек</span></div>
+        <nav>
+            <a class="active" onclick="showPage('home')">Главная</a>
+            <a onclick="showPage('tortiki')">Тортики</a>
+            <a onclick="showPage('bantiki')">Бантики</a>
+            <a onclick="showPage('tyufelki')">Тюфельки</a>
+            <a onclick="showPage('sumochki')">Сумочки</a>
+        </nav>
+        <div style="display: flex; align-items: center; gap: 12px;">
+            <button class="btn">Заказать</button>
+            <button class="theme-toggle" id="themeToggle" style="background:none; border:1px solid var(--border); border-radius:50%; padding:8px 12px; font-size:1.2rem; color:var(--text-muted); cursor:pointer;">✦</button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- ===== ГЛАВНАЯ ===== -->
+    <div class="page active" id="page-home">
+        <section class="hero container">
+            <h1>Всё для <span class="highlight">девочек</span><br>с дьявольским шармом</h1>
+            <p>Тортики с душой, бантики с характером, тюфельки и сумочки — только для тех, кто знает, чего хочет.</p>
+            <button class="btn" style="font-size: 1rem; padding: 14px 40px;">✨ Войти в мир</button>
+            <div style="margin-top: 30px;">
+                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800&q=80" alt="Тортик с бантиком" class="hero-img" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22500%22%3E%3Crect fill=%22%23141414%22 width=%22800%22 height=%22500%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-size=%2236%22 fill=%22%23c9a87c%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3E🍰 Тортик%3C/text%3E%3C/svg%3E'" />
+            </div>
+        </section>
+
+        <div class="container">
+            <div class="prada-quote">
+                <blockquote>«Дьявол носит Prada, а хорошие девочки — всё, что захотят»</blockquote>
+                <cite>— Вдохновение для каждой</cite>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== ТОРТИКИ ===== -->
+    <div class="page" id="page-tortiki">
+        <div class="container">
+            <h2 class="section-title">Тортики</h2>
+            <div class="grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=400&q=80" alt="Клубничный" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23141414%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-size=%2236%22 fill=%22%23c9a87c%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3E🍓 Клубничный%3C/text%3E%3C/svg%3E'" />
+                    <h3>🍓 Клубничный</h3>
+                    <p>Свежая клубника, нежный крем, воздушный бисквит.</p>
+                    <div class="price">3 900 ₽</div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&q=80" alt="Шоколадный" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23141414%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-size=%2236%22 fill=%22%23c9a87c%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3E🍫 Шоколадный%3C/text%3E%3C/svg%3E'" />
+                    <h3>🍫 Шоколадный</h3>
+                    <p>Бельгийский шоколад, карамель, морская соль.</p>
+                    <div class="price">4 500 ₽</div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=400&q=80" alt="Малиновый" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23141414%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-size=%2236%22 fill=%22%23c9a87c%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3E🌸 Малиновый%3C/text%3E%3C/svg%3E'" />
+                    <h3>🌸 Малиновый</h3>
+                    <p>Малиновый мусс, лепестки роз, белый шоколад.</p>
+                    <div class="price">4 800 ₽</div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1588195538326-c5f1f23f1c6f?w=400&q=80" alt="Бантиковый" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23141414%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-size=%2236%22 fill=%22%23c9a87c%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3E🎀 Бантиковый%3C/text%3E%3C/svg%3E'" />
+                    <h3>🎀 Бантиковый</h3>
+                    <p>Тортик со съедобным бантиком и ванильным кремом.</p>
+                    <div class="price">5 200 ₽</div>
+                </div>
+            </div>
+            <div style="text-align:center; margin-bottom:40px;">
+                <button class="btn" style="font-size:1rem; padding:12px 40px;">Заказать тортик</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== БАНТИКИ ===== -->
+    <div class="page" id="page-bantiki">
+        <div class="container">
+            <h2 class="section-title">Бантики</h2>
+            <div class="grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1621351183012-e9972dd9bf?w=400&q=80" alt="Атласный" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23141414%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-size=%2236%22 fill=%22%23c9a87c%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3E🎀 Атласный%3C/text%3E%3C/svg%3E'" />
+                    <h3>🎀 Атласный</h3>
+                    <p>Нежный атласный бантик для волос или подарка.</p>
+                    <div class="price">1 200 ₽</div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1583242596564-b1c4c6aefc0f?w=400&q=80" alt="Органзовый" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23141414%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-size=%2236%22 fill=%22%23c9a87c%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3E✨ Органзовый%3C/text%3E%3C/svg%3E'" />
+                    <h3>✨ Органзовый</h3>
+                    <p>Лёгкий бантик из органзы с мерцающими нитями.</p>
+                    <div class="price">1 500 ₽</div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&q=80" alt="Свадебный" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23141414%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-size=%2236%22 fill=%22%23c9a87c%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3E💍 Свадебный%3C/text%3E%3C/svg%3E'" />
+                    <h3>💍 Свадебный</h3>
+                    <p>Бантик с жемчугом и кружевом для особого дня.</p>
+                    <div class="price">2 800 ₽</div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1596704017254-9b121068fb6b?w=400&q=80" alt="Детский" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23141414%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-size=%2236%22 fill=%22%23c9a87c%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3E🧸 Детский%3C/text%3E%3C/svg%3E'" />
+                    <h3>🧸 Детский</h3>
+                    <p>С мишкой или цветочком для маленьких принцесс.</p>
+                    <div class="price">900 ₽</div>
+                </div>
+            </div>
+            <div style="text-align:center; margin-bottom:40px;">
+                <button class="btn" style="font-size:1rem; padding:12px 40px;">Все бантики</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== ТЮФЕЛЬКИ ===== -->
+    <div class="page" id="page-tyufelki">
+        <div class="container">
+            <h2 class="section-title">Тюфельки</h2>
+            <div class="grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400&q=80" alt="Красные" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23141414%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-size=%2236%22 fill=%22%23c9a87c%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3E❤️ Красные%3C/text%3E%3C/svg%3E'" />
+                    <h3>❤️ Красные</h3>
+                    <p>Классические красные туфельки на каблуке.</p>
+                    <div class="price">7 500 ₽</div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400&q=80" alt="Чёрные" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23141414%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-size=%2236%22 fill=%22%23c9a87c%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3E🖤 Чёрные%3C/text%3E%3C/svg%3E'" />
+                    <h3>🖤 Чёрные</h3>
+                    <p>Элегантные чёрные туфельки для выхода в свет.</p>
+                    <div class="price">8 200 ₽</div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400&q=80" alt="Розовые" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23141414%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-size=%2236%22 fill=%22%23c9a87c%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3E🌸 Розовые%3C/text%3E%3C/svg%3E'" />
+                    <h3>🌸 Розовые</h3>
+                    <p>Нежно-розовые с бантиком на заднике.</p>
+                    <div class="price">6 900 ₽</div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400&q=80" alt="Золотые" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23141414%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-size=%2236%22 fill=%22%23c9a87c%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3E✨ Золотые%3C/text%3E%3C/svg%3E'" />
+                    <h3>✨ Золотые</h3>
+                    <p>Золотые туфельки с блёстками для королевы.</p>
+                    <div class="price">9 800 ₽</div>
+                </div>
+            </div>
+            <div style="text-align:center; margin-bottom:40px;">
+                <button class="btn" style="font-size:1rem; padding:12px 40px;">Примерить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== СУМОЧКИ ===== -->
+    <div class="page" id="page-sumochki">
+        <div class="container">
+            <h2 class="section-title">Сумочки</h2>
+            <div class="grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400&q=80" alt="Красная" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23141414%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-size=%2236%22 fill=%22%23c9a87c%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3E❤️ Красная%3C/text%3E%3C/svg%3E'" />
+                    <h3>❤️ Красная</h3>
+                    <p>Клатч с золотой цепочкой и замком.</p>
+                    <div class="price">6 200 ₽</div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1591561954557-26941169b49e?w=400&q=80" alt="Чёрная" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23141414%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-size=%2236%22 fill=%22%23c9a87c%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3E🖤 Чёрная%3C/text%3E%3C/svg%3E'" />
+                    <h3>🖤 Чёрная</h3>
+                    <p>Сумка-тоут с ремешком и внутренним карманом.</p>
+                    <div class="price">7 800 ₽</div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400&q=80" alt="Розовая" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23141414%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-size=%2236%22 fill=%22%23c9a87c%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3E🌸 Розовая%3C/text%3E%3C/svg%3E'" />
+                    <h3>🌸 Розовая</h3>
+                    <p>С бантиком и перламутровыми пуговицами.</p>
+                    <div class="price">5 500 ₽</div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1591561954557-26941169b49e?w=400&q=80" alt="Бежевая" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23141414%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-size=%2236%22 fill=%22%23c9a87c%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3E🧡 Бежевая%3C/text%3E%3C/svg%3E'" />
+                    <h3>🧡 Бежевая</h3>
+                    <p>Сумка-кроссбоди для повседневной элегантности.</p>
+                    <div class="price">4 900 ₽</div>
+                </div>
+            </div>
+            <div style="text-align:center; margin-bottom:40px;">
+                <button class="btn" style="font-size:1rem; padding:12px 40px;">Выбрать сумочку</button>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <div style="font-size:2.2rem; font-weight:600; color: var(--gold); font-family:'Playfair Display', serif; font-style:italic;">Всё для девочек</div>
+        <div class="socials">
+            <span>✦</span> <span>✦</span> <span>✦</span>
+        </div>
+        <p>© 2026 — для тех, кто знает себе цену</p>
+        <p style="margin-top:6px; opacity:0.4;">Дьявол носит Prada, а ты носишь всё, что хочешь</p>
+    </div>
+</footer>
+
+<script>
+    // Переключение страниц (SPA)
+    function showPage(pageId) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        const target = document.getElementById('page-' + pageId);
+        if (target) target.classList.add('active');
+        document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+        const links = document.querySelectorAll('nav a');
+        for (let link of links) {
+            const text = link.textContent.trim();
+            if ((pageId === 'home' && text === 'Главная') ||
+                (pageId === 'tortiki' && text === 'Тортики') ||
+                (pageId === 'bantiki' && text === 'Бантики') ||
+                (pageId === 'tyufelki' && text === 'Тюфельки') ||
+                (pageId === 'sumochki' && text === 'Сумочки')) {
+                link.classList.add('active');
+            }
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Переключение темы (упрощённое)
+    const themeToggle = document.getElementById('themeToggle');
+    let isDark = true;
+    themeToggle.addEventListener('click', () => {
+        isDark = !isDark;
+        document.documentElement.style.setProperty('--bg', isDark ? '#0a0a0a' : '#f5f0eb');
+        document.documentElement.style.setProperty('--bg-card', isDark ? '#141414' : '#ffffff');
+        document.documentElement.style.setProperty('--text', isDark ? '#e8ddd0' : '#1a1a1a');
+        document.documentElement.style.setProperty('--text-muted', isDark ? '#a89585' : '#6b5a5a');
+        document.documentElement.style.setProperty('--border', isDark ? '#2a2a2a' : '#e0d5cc');
+        themeToggle.textContent = isDark ? '✦' : '☀️';
+    });
+</script>
+
+</body>
+</html>
